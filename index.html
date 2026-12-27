@@ -2,125 +2,328 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Centro Legal de Michi y el Ovillo: términos y condiciones y política de privacidad.">
-  <title>Michi y el Ovillo | Centro Legal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Centro legal de Michi y el Ovillo: términos y condiciones y política de privacidad del juego.">
+  <meta name="theme-color" content="#1c1030">
+  <meta property="og:title" content="Michi y el Ovillo | Centro legal">
+  <meta property="og:description" content="Términos y condiciones y política de privacidad del juego.">
+  <meta property="og:image" content="https://andshentertainment.github.io/michiovillo-legales/michi.png">
+  <title>Michi y el Ovillo | Centro legal</title>
   <link rel="icon" type="image/png" href="michi.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="fuentes/MichiPixel-Medium.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="fuentes/MichiPixel-Bold.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <script>
+    // Antes de pintar: la luz y la letra que se eligieron la última vez.
+    (function (raiz) {
+      raiz.classList.add('js');
+      var luz, letra;
+      try { luz = localStorage.getItem('michi-ovillo-theme'); letra = localStorage.getItem('michi-ovillo-letra'); } catch (e) {}
+      raiz.dataset.theme = luz || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      if (letra === 'simple') raiz.dataset.letra = letra;
+    })(document.documentElement);
+  </script>
+  <script src="documentos.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body>
-  <div class="reading-progress" id="reading-progress"></div>
-  <header class="site-header">
-    <a class="brand" href="#inicio" aria-label="Volver al inicio">
-      <span class="brand-mark">M</span>
-      <span>Michi y el Ovillo <em>/</em> Centro Legal</span>
+  <a class="saltar" href="#terminos">Ir a los documentos</a>
+
+  <header class="barra">
+    <a class="marca" href="#inicio" aria-label="Michi y el Ovillo, volver al inicio">
+      <span class="ovillito" aria-hidden="true"></span>
+      <span class="marca-nombre">Michi y el Ovillo</span>
     </a>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
-      <span></span><span></span><span></span>
-      <span class="sr-only">Abrir menú</span>
-    </button>
-    <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
-      <a href="#el-juego">El juego</a>
-      <a href="#documentos">Documentos</a>
+    <nav aria-label="Navegación principal">
+      <a href="#terminos">Términos</a>
+      <a href="#privacidad">Privacidad</a>
       <a href="#contacto">Contacto</a>
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Cambiar a modo oscuro" title="Cambiar tema">
-        <span class="theme-icon">☼</span><span class="theme-label">Modo oscuro</span>
-      </button>
     </nav>
+    <button class="luz" id="luz" type="button" aria-label="Apagar la luz (modo oscuro)"><span class="icono" aria-hidden="true"></span></button>
   </header>
 
-  <main id="inicio">
-    <section class="hero section-shell" aria-labelledby="hero-title">
-      <div class="hero-copy reveal">
-        <div class="eyebrow"><span class="pulse-dot"></span> Información clara, sin enredos</div>
-        <h1 id="hero-title">Todo lo legal.<br><span>Sin enredar el ovillo.</span></h1>
-        <p class="hero-intro">Bienvenido al Centro Legal de <strong>Michi y el Ovillo</strong>: el puzzle donde inclinas el celular para llevar el ovillo a la canasta, sin letra pequeña escondida.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#documentos">Explorar documentos <span>↘</span></a>
-          <a class="text-link" href="#el-juego">Conoce el juego <span>→</span></a>
-        </div>
-      </div>
-      <div class="hero-visual reveal reveal-delay" aria-label="Ilustración del michi, protagonista del juego">
-        <div class="orbit orbit-one"></div>
-        <div class="orbit orbit-two"></div>
-        <div class="sticker sticker-top">SIN<br>TRUCOS</div>
-        <div class="image-frame"><img src="michi.png" alt="El michi naranja de Michi y el Ovillo, en pixel art"></div>
-        <div class="hero-note"><span class="note-line"></span><strong>Tu progreso</strong><br>es tuyo.</div>
-      </div>
-    </section>
-
-    <section class="trust-strip" id="el-juego">
-      <div class="section-shell trust-grid">
-        <div class="section-kicker">01 / El juego</div>
-        <div class="trust-content">
-          <h2>Un puzzle para todos,<br><em>sin pagar para ganar.</em></h2>
-          <p>Michi y el Ovillo es un juego de rompecabezas: el michi carga cajas y tú inclinas el celular para que el ovillo ruede hasta la canasta. Es gratis, todos los niveles se pueden superar sin pagar, y las compras opcionales solo dan apariencias y comodidad.</p>
-          <div class="fact-row">
-            <div class="fact"><span class="fact-number">01</span><strong>Sin cuenta</strong><small>No pedimos nombre, correo ni contraseña.</small></div>
-            <div class="fact"><span class="fact-number">02</span><strong>Tu partida</strong><small>En tu celular y, si quieres, en Google Play Juegos.</small></div>
-            <div class="fact"><span class="fact-number">03</span><strong>Anuncios con medida</strong><small>De Google AdMob, aptos para todo público.</small></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="documents section-shell" id="documentos" aria-labelledby="documents-title">
-      <div class="documents-heading reveal">
-        <div class="section-kicker">02 / Documentos</div>
-        <div>
-          <h2 id="documents-title">Lee lo importante.</h2>
-          <p>Dos documentos. Cero laberintos.</p>
-        </div>
-        <div class="document-count"><span>02</span> documentos disponibles</div>
-      </div>
-
-      <div class="document-list">
-        <article class="document-card is-open reveal" id="terminos">
-          <button class="document-trigger" type="button" aria-expanded="true" aria-controls="terms-content">
-            <span class="document-number">01</span>
-            <span class="document-title"><small>Para jugar</small><strong>Términos y condiciones</strong></span>
-            <span class="document-arrow">↘</span>
-          </button>
-          <div class="document-content" id="terms-content" data-doc-src="terminos_condiciones.md">
-            <div class="document-meta"><span data-doc-updated>Cargando actualización…</span><span data-doc-count></span></div>
-            <div class="legal-copy" data-doc-body>
-              <p>Cargando el documento…</p>
+  <main>
+    <section class="sala" id="inicio" aria-labelledby="titulo">
+      <div class="sala-pared">
+        <div class="ancho sala-rejilla">
+          <div class="sala-texto">
+            <h1 id="titulo"><span>Las reglas</span> <span>de la casa</span></h1>
+            <p>Este es el centro legal de <strong>Michi y el Ovillo</strong>: aquí están completos los términos y la política de privacidad.</p>
+            <div class="botones">
+              <a class="boton azul" href="#terminos">Términos y condiciones</a>
+              <a class="boton verde" href="#privacidad">Política de privacidad</a>
             </div>
           </div>
-        </article>
-
-        <article class="document-card is-open reveal reveal-delay" id="privacidad">
-          <button class="document-trigger" type="button" aria-expanded="true" aria-controls="privacy-content">
-            <span class="document-number">02</span>
-            <span class="document-title"><small>Para cuidar tus datos</small><strong>Política de privacidad</strong></span>
-            <span class="document-arrow">↘</span>
-          </button>
-          <div class="document-content" id="privacy-content" data-doc-src="politica_privacidad.md">
-            <div class="document-meta"><span data-doc-updated>Cargando actualización…</span><span data-doc-count></span></div>
-            <div class="legal-copy" data-doc-body>
-              <p>Cargando el documento…</p>
-            </div>
+          <div class="escena" aria-hidden="true">
+            <i class="s ventana"></i>
+            <i class="s cuadro"></i>
+            <i class="s brillo"></i>
+            <i class="s lampara"></i>
+            <i class="s alfombra"></i>
+            <i class="s caja"></i>
+            <i class="michi" id="michi-sala"></i>
+            <i class="s ovillo"></i>
           </div>
-        </article>
+        </div>
+      </div>
+      <div class="sala-piso">
+        <div class="ancho">
+          <div class="dialogo">
+            <h2 class="dialogo-nombre">Michi te lo resume</h2>
+            <ul>
+              <li><i class="s icono-grande candado" aria-hidden="true"></i><span>No pedimos tu nombre, tu correo ni una contraseña.</span></li>
+              <li><i class="s icono-grande celular" aria-hidden="true"></i><span>Tu partida se guarda en tu celular y, si quieres, en Google Play Juegos.</span></li>
+              <li><i class="s icono-grande tele" aria-hidden="true"></i><span>Hay anuncios de Google AdMob, aptos para todo público.</span></li>
+              <li><i class="s icono-grande regalo" aria-hidden="true"></i><span>Es gratis. Las compras son opcionales y dan apariencias y comodidad.</span></li>
+            </ul>
+            <p>Esto es solo un resumen: lo que vale es el texto completo de los dos documentos de abajo.</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="contact-band" id="contacto">
-      <div class="section-shell contact-inner">
-        <div><div class="section-kicker">03 / ¿Una duda?</div><h2>Hablemos claro.</h2></div>
-        <a class="mail-link" href="mailto:soporte.andsh@gmail.com">soporte.andsh@gmail.com <span>↗</span></a>
+    <section class="cuarto biblioteca" id="terminos" aria-labelledby="terminos-titulo" data-doc="terminos" data-src="terminos_condiciones.md" data-huella="h75oc9">
+      <div class="cuarto-pared" aria-hidden="true"></div>
+      <div class="cuarto-piso">
+        <div class="ancho cuarto-rejilla">
+          <details class="mapa" open>
+            <summary>Índice de los términos</summary>
+            <ol data-indice><!-- terminos:indice -->
+<li><a href="#terminos-1"><span class="nodo">1</span><span>Introducción y aceptación</span></a></li>
+<li><a href="#terminos-2"><span class="nodo">2</span><span>Definiciones</span></a></li>
+<li><a href="#terminos-3"><span class="nodo">3</span><span>Descripción del servicio</span></a></li>
+<li><a href="#terminos-4"><span class="nodo">4</span><span>Monedas del juego y contenido virtual</span></a></li>
+<li><a href="#terminos-5"><span class="nodo">5</span><span>Precio, Compras y Reembolsos</span></a></li>
+<li><a href="#terminos-6"><span class="nodo">6</span><span>Anuncios</span></a></li>
+<li><a href="#terminos-7"><span class="nodo">7</span><span>Uso de la cuenta de Google Play y compras no autorizadas</span></a></li>
+<li><a href="#terminos-8"><span class="nodo">8</span><span>Progreso y guardado</span></a></li>
+<li><a href="#terminos-9"><span class="nodo">9</span><span>Conducta del Usuario</span></a></li>
+<li><a href="#terminos-10"><span class="nodo">10</span><span>Propiedad intelectual</span></a></li>
+<li><a href="#terminos-11"><span class="nodo">11</span><span>Limitación de responsabilidad</span></a></li>
+<li><a href="#terminos-12"><span class="nodo">12</span><span>Modificaciones al servicio y a los Términos</span></a></li>
+<li><a href="#terminos-13"><span class="nodo">13</span><span>Ley aplicable y jurisdicción</span></a></li>
+<li><a href="#terminos-14"><span class="nodo">14</span><span>Contacto</span></a></li>
+<!-- /terminos:indice --></ol>
+          </details>
+          <article class="hoja">
+            <header class="hoja-cabeza">
+              <h2 id="terminos-titulo">Términos y condiciones</h2>
+              <p>Última actualización: <span data-fecha><!-- terminos:fecha -->20 de diciembre de 2026<!-- /terminos:fecha --></span></p>
+              <button class="letra" type="button" hidden></button>
+            </header>
+            <div class="legal" data-texto><!-- terminos:texto -->
+<section class="seccion" id="terminos-1"><h3><span class="nodo">1</span><span>Introducción y aceptación</span></h3>
+<p>Los presentes Términos y Condiciones regulan el acceso y uso del juego para dispositivos móviles "Michi y el Ovillo", de titularidad de Andy Jefferson Sullcaray Huaman, identificado con DNI N.° 60905577, persona natural domiciliada en El Tambo, Huancayo, Junín, Perú, que publica bajo el nombre Andsh Entertainment (en adelante, el "Titular" o "nosotros").</p>
+<p>Al descargar, instalar o utilizar de cualquier forma la Aplicación, usted, el usuario, declara haber leído, entendido y aceptado íntegramente estos Términos, así como la Política de Privacidad. Si no está de acuerdo con alguno de estos Términos, deberá abstenerse de usar la Aplicación.</p>
+</section>
+<section class="seccion" id="terminos-2"><h3><span class="nodo">2</span><span>Definiciones</span></h3>
+<p><strong>Aplicación:</strong> el juego "Michi y el Ovillo" para dispositivos Android, incluyendo todas sus funciones, niveles, contenidos y actualizaciones.</p>
+<p><strong>Usuario:</strong> cualquier persona que acceda, descargue o utilice la Aplicación.</p>
+<p><strong>Monedas del juego:</strong> las Croquetas y los Ojos de gato que se ganan jugando, viendo anuncios con premio o, en el caso de los Ojos de gato, también mediante Compras Integradas.</p>
+<p><strong>Apariencias:</strong> elementos visuales del Armario (pelajes, accesorios, ovillos, hilos, cajas, canastas y celebraciones) que cambian el aspecto del juego sin dar ventajas para superar los niveles.</p>
+<p><strong>Pase de temporada:</strong> el sistema de premios de cada temporada, con una fila gratuita (Normal) y filas de pago (Pro y Super Pro), que se avanza ganando huellitas al jugar durante las fechas de la temporada indicadas en la Aplicación.</p>
+<p><strong>Compras Integradas:</strong> los productos que se pagan con dinero real a través de Google Play dentro de la Aplicación: paquetes de Ojos de gato, "Sin anuncios", paquete de bienvenida y Pase Pro o Super Pro de cada temporada.</p>
+<p><strong>Anuncios con premio:</strong> anuncios que el Usuario decide ver voluntariamente a cambio de una recompensa dentro del juego.</p>
+</section>
+<section class="seccion" id="terminos-3"><h3><span class="nodo">3</span><span>Descripción del servicio</span></h3>
+<p>"Michi y el Ovillo" es un juego de rompecabezas de entretenimiento. La Aplicación se descarga gratis y todos los niveles principales se pueden superar sin pagar. Las Compras Integradas ofrecen apariencias, comodidad y ahorro de tiempo, nunca una ventaja obligatoria para avanzar.</p>
+</section>
+<section class="seccion" id="terminos-4"><h3><span class="nodo">4</span><span>Monedas del juego y contenido virtual</span></h3>
+<p>Las Monedas del juego, las Apariencias, las huellitas y cualquier otro contenido virtual no son dinero, no tienen valor monetario real, no pueden canjearse por dinero, bienes o servicios fuera de la Aplicación, y no pueden venderse, transferirse ni intercambiarse entre usuarios. El Usuario recibe una licencia limitada, personal, no exclusiva e intransferible para usar dicho contenido únicamente dentro de la Aplicación.</p>
+<p>El Titular puede ajustar precios dentro del juego, recompensas y ofertas (por ejemplo, la oferta del día de la Tienda) para mantener el equilibrio del juego.</p>
+</section>
+<section class="seccion" id="terminos-5"><h3><span class="nodo">5</span><span>Precio, Compras y Reembolsos</span></h3>
+<h4>5.1 Precio de las Compras Integradas</h4>
+<p>Las Compras Integradas tienen el precio que Google Play muestra al Usuario en su moneda local antes de confirmar cada transacción, con los impuestos aplicables cuando corresponda. Los precios pueden cambiar; el precio vigente es siempre el que muestra Google Play al momento de la compra.</p>
+<h4>5.2 Procesamiento de pagos</h4>
+<p>Todas las transacciones se gestionan exclusivamente a través de Google Play (Google Play Billing). El Titular no procesa pagos directamente ni almacena información financiera del Usuario. Los pagos pendientes (por ejemplo, en efectivo) se entregan cuando Google confirma el pago.</p>
+<h4>5.3 Productos consumibles y permanentes</h4>
+<p>Los paquetes de Ojos de gato son consumibles, es decir, se suman a su saldo una vez y se gastan al usarlos. "Sin anuncios", el paquete de bienvenida y los Pases de temporada son compras permanentes de su cuenta de Google Play: si cambia de celular o reinstala la Aplicación, puede recuperarlas con "Restaurar compras" en los Ajustes.</p>
+<h4>5.4 Sin anuncios</h4>
+<p>La compra "Sin anuncios" quita de forma permanente los anuncios a pantalla completa entre niveles. Los Anuncios con premio siguen disponibles porque son opcionales: solo se muestran si el Usuario decide verlos.</p>
+<h4>5.5 Pase de temporada</h4>
+<p>Cada Pase Pro o Super Pro corresponde a una sola temporada, con las fechas indicadas en la Aplicación. Las Apariencias y premios que el Usuario reclame quedan en su Armario de forma permanente. Al terminar la temporada no se puede seguir avanzando ese Pase, y los premios no alcanzados durante la temporada no se entregan. El beneficio de Super Pro de no mostrar anuncios entre niveles dura solo mientras su temporada esté activa.</p>
+<h4>5.6 Política de Reembolsos</h4>
+<p>Las solicitudes de reembolso de las Compras Integradas se rigen por la política de reembolsos de Google Play (habitualmente, autoservicio dentro de las 48 horas desde la compra). Transcurrido dicho plazo, las ventas se consideran finales por parte del Titular, salvo que el Usuario acredite una falla técnica que impida por completo el uso de lo comprado y que el soporte del Titular, contactado al correo de la sección de Contacto, no haya podido solucionar en un plazo razonable. Lo anterior no limita los derechos que la ley de su país le reconozca como consumidor.</p>
+<h4>5.7 Revocación de beneficios</h4>
+<p>Si el Usuario obtiene el reembolso de una compra, ya sea a través de Google Play o mediante una reversión o contracargo con su banco, el Titular podrá retirar el contenido asociado a esa compra. Esto no afecta a las demás compras vigentes del Usuario.</p>
+</section>
+<section class="seccion" id="terminos-6"><h3><span class="nodo">6</span><span>Anuncios</span></h3>
+<p>La Aplicación muestra anuncios de terceros (Google AdMob). Los anuncios entre niveles aparecen con una frecuencia limitada y nunca al perder un nivel. El Titular no controla el contenido de cada anuncio, aunque solicita anuncios aptos para todo público. Cualquier compra o acción que el Usuario realice a partir de un anuncio es una relación entre el Usuario y el anunciante.</p>
+</section>
+<section class="seccion" id="terminos-7"><h3><span class="nodo">7</span><span>Uso de la cuenta de Google Play y compras no autorizadas</span></h3>
+<p>El Usuario es responsable de la seguridad de su cuenta de Google Play y de mantener activados los controles de autenticación de compras (huella, PIN o contraseña) y los controles parentales cuando el dispositivo sea usado por menores de edad.</p>
+<p>El Titular no será responsable por compras realizadas sin la autorización del titular de la cuenta de Google Play, incluidas las efectuadas por menores de edad o por terceros con acceso al dispositivo; dichas reclamaciones deberán dirigirse a Google Play, conforme a su política de reembolsos.</p>
+</section>
+<section class="seccion" id="terminos-8"><h3><span class="nodo">8</span><span>Progreso y guardado</span></h3>
+<p>El progreso se guarda en el dispositivo y, si el Usuario usa Google Play Juegos, también en su cuenta de Google. Si el Usuario desinstala la Aplicación o borra sus datos sin usar Google Play Juegos, el progreso y las Monedas del juego se pierden y no pueden recuperarse; las compras permanentes sí se recuperan con "Restaurar compras". El Titular no garantiza la recuperación de progreso perdido por fallas del dispositivo o de servicios de terceros.</p>
+</section>
+<section class="seccion" id="terminos-9"><h3><span class="nodo">9</span><span>Conducta del Usuario</span></h3>
+<p>Queda prohibido modificar, descompilar o hacer ingeniería inversa de la Aplicación; usar trampas, programas de terceros o errores del juego para obtener Monedas, Apariencias o puestos en las tablas de clasificación; e interactuar de forma fraudulenta con los anuncios. El Titular puede retirar puntajes o contenido obtenidos de esa manera.</p>
+</section>
+<section class="seccion" id="terminos-10"><h3><span class="nodo">10</span><span>Propiedad intelectual</span></h3>
+<p>Todos los derechos de propiedad intelectual sobre el código, los niveles, los gráficos, la música, los sonidos, los textos, los personajes y el nombre "Michi y el Ovillo" pertenecen al Titular. Se concede al Usuario una licencia limitada para el uso personal y no comercial de la Aplicación. Queda prohibida su reproducción o distribución sin autorización.</p>
+</section>
+<section class="seccion" id="terminos-11"><h3><span class="nodo">11</span><span>Limitación de responsabilidad</span></h3>
+<p>La Aplicación se ofrece "tal cual" y "según disponibilidad". El Titular no garantiza que la Aplicación funcione sin interrupciones ni errores. En la máxima medida permitida por la ley aplicable, el Titular no será responsable por daños indirectos, incidentales o consecuentes derivados del uso o la imposibilidad de uso de la Aplicación.</p>
+</section>
+<section class="seccion" id="terminos-12"><h3><span class="nodo">12</span><span>Modificaciones al servicio y a los Términos</span></h3>
+<p>El Titular puede modificar o actualizar la Aplicación (por ejemplo, agregar niveles, temporadas o funciones) y estos Términos en cualquier momento. La fecha de la última actualización figura al inicio. El uso continuado tras la publicación de cambios implica la aceptación de los nuevos Términos.</p>
+</section>
+<section class="seccion" id="terminos-13"><h3><span class="nodo">13</span><span>Ley aplicable y jurisdicción</span></h3>
+<p>Estos Términos se rigen por las leyes de la República del Perú. Para cualquier controversia, las partes se someten a la jurisdicción de los jueces y tribunales de la ciudad de Huancayo, Junín, Perú, sin perjuicio de los derechos que la ley del país de residencia del Usuario le reconozca como consumidor.</p>
+</section>
+<section class="seccion" id="terminos-14"><h3><span class="nodo">14</span><span>Contacto</span></h3>
+<p>Para consultas o solicitudes relacionadas con estos Términos, el Usuario puede contactar al Titular a través del correo electrónico: <a href="mailto:soporte.andsh@gmail.com">soporte.andsh@gmail.com</a>.</p>
+</section>
+<!-- /terminos:texto --></div>
+          </article>
+        </div>
       </div>
+    </section>
+
+    <section class="cuarto patio" id="privacidad" aria-labelledby="privacidad-titulo" data-doc="privacidad" data-src="politica_privacidad.md" data-huella="1a4ndpz">
+      <div class="cuarto-pared" aria-hidden="true"></div>
+      <div class="cuarto-piso">
+        <div class="ancho cuarto-rejilla">
+          <details class="mapa" open>
+            <summary>Índice de privacidad</summary>
+            <ol data-indice><!-- privacidad:indice -->
+<li><a href="#privacidad-1"><span class="nodo">1</span><span>Introducción</span></a></li>
+<li><a href="#privacidad-2"><span class="nodo">2</span><span>Responsable del tratamiento</span></a></li>
+<li><a href="#privacidad-3"><span class="nodo">3</span><span>Resumen</span></a></li>
+<li><a href="#privacidad-4"><span class="nodo">4</span><span>Datos que gestiona la Aplicación</span></a></li>
+<li><a href="#privacidad-5"><span class="nodo">5</span><span>Finalidad del tratamiento</span></a></li>
+<li><a href="#privacidad-6"><span class="nodo">6</span><span>Permisos del dispositivo</span></a></li>
+<li><a href="#privacidad-7"><span class="nodo">7</span><span>Terceros involucrados</span></a></li>
+<li><a href="#privacidad-8"><span class="nodo">8</span><span>Conservación de los datos</span></a></li>
+<li><a href="#privacidad-9"><span class="nodo">9</span><span>Derechos del Usuario (Derechos ARCO)</span></a></li>
+<li><a href="#privacidad-10"><span class="nodo">10</span><span>Seguridad de los datos</span></a></li>
+<li><a href="#privacidad-11"><span class="nodo">11</span><span>Menores de edad</span></a></li>
+<li><a href="#privacidad-12"><span class="nodo">12</span><span>Cambios a esta Política de Privacidad</span></a></li>
+<li><a href="#privacidad-13"><span class="nodo">13</span><span>Contacto</span></a></li>
+<!-- /privacidad:indice --></ol>
+          </details>
+          <article class="hoja">
+            <header class="hoja-cabeza">
+              <h2 id="privacidad-titulo">Política de privacidad</h2>
+              <p>Última actualización: <span data-fecha><!-- privacidad:fecha -->20 de diciembre de 2026<!-- /privacidad:fecha --></span></p>
+              <button class="letra" type="button" hidden></button>
+            </header>
+            <div class="legal" data-texto><!-- privacidad:texto -->
+<section class="seccion" id="privacidad-1"><h3><span class="nodo">1</span><span>Introducción</span></h3>
+<p>La presente Política de Privacidad describe cómo Andy Jefferson Sullcaray Huaman, identificado con DNI N.° 60905577, persona natural domiciliada en El Tambo, Huancayo, Junín, Perú (en adelante, el "Titular" o "nosotros"), que publica bajo el nombre Andsh Entertainment, maneja la información de los usuarios (en adelante, el "Usuario" o "usted") del juego para dispositivos móviles "Michi y el Ovillo" (en adelante, la "Aplicación").</p>
+<p>Al utilizar la Aplicación, usted acepta las prácticas descritas en esta Política de Privacidad. Si no está de acuerdo, le solicitamos no continuar utilizando la Aplicación.</p>
+</section>
+<section class="seccion" id="privacidad-2"><h3><span class="nodo">2</span><span>Responsable del tratamiento</span></h3>
+<p><strong>Titular:</strong> Andy Jefferson Sullcaray Huaman (Andsh Entertainment)</p>
+<p><strong>Documento de identidad:</strong> DNI N.° 60905577</p>
+<p><strong>Domicilio:</strong> El Tambo, Huancayo, Junín, Perú</p>
+<p><strong>Correo de contacto:</strong> <a href="mailto:soporte.andsh@gmail.com">soporte.andsh@gmail.com</a></p>
+</section>
+<section class="seccion" id="privacidad-3"><h3><span class="nodo">3</span><span>Resumen</span></h3>
+<p>La Aplicación es un juego de rompecabezas. No pide crear una cuenta propia ni solicita su nombre, correo electrónico, teléfono ni contraseña. El Titular no tiene servidores propios: no recibe ni guarda sus datos. Su progreso se guarda en su dispositivo y, si usted usa Google Play Juegos, también en su cuenta de Google. La Aplicación muestra anuncios de Google AdMob y permite compras opcionales a través de Google Play. Esos servicios de Google recogen ciertos datos, como se explica abajo.</p>
+</section>
+<section class="seccion" id="privacidad-4"><h3><span class="nodo">4</span><span>Datos que gestiona la Aplicación</span></h3>
+<h4>4.1 Datos guardados en su dispositivo</h4>
+<p><strong>Progreso del juego:</strong> Niveles superados, estrellas y caritas de gato conseguidas, monedas del juego (Croquetas y Ojos de gato), apariencias del Armario y las que tiene puestas, misiones, racha de días, logros, avance del Pase de temporada, retos del día jugados y la oferta del día de la Tienda.</p>
+<p><strong>Preferencias:</strong> Tipo de control (inclinar o botones), sensibilidad, música, efectos de sonido, vibración e idioma.</p>
+<p><strong>Compras entregadas:</strong> El identificador de cada orden de Google Play ya entregada, para no entregar una compra dos veces y para poder restaurar las compras permanentes.</p>
+<p><strong>Anuncios del día:</strong> Cuántos anuncios con premio vio en el día y cuándo vio el último anuncio entre niveles, para respetar los límites del juego.</p>
+<p>Estos datos se guardan en el espacio privado de la Aplicación en su dispositivo. El Titular no tiene acceso a ellos.</p>
+<h4>4.2 Guardado en la nube con Google Play Juegos (opcional)</h4>
+<p>Si usted tiene una cuenta de Google Play Juegos y la usa con la Aplicación, el mismo progreso descrito en la sección 4.1 se guarda también en su cuenta de Google (función "Partidas guardadas"), para que no lo pierda al cambiar de celular. Además, la Aplicación envía a Google Play Juegos los logros que usted desbloquea y su tiempo en el "Reto del día" para la tabla de clasificación. La Aplicación lee su nombre de jugador de Google Play Juegos solo para mostrarlo en la pantalla de Ajustes.</p>
+<p>Su nombre de jugador, su avatar y sus puntajes pueden ser visibles para otros jugadores en las tablas de clasificación, según la configuración de visibilidad de su perfil de Google Play Juegos. Estos datos los trata Google conforme a su propia política de privacidad. Usted puede administrar o eliminar sus datos de Google Play Juegos desde la aplicación o la configuración de Google Play Juegos.</p>
+<h4>4.3 Compras integradas</h4>
+<p>Las compras dentro de la Aplicación (paquetes de Ojos de gato, "Sin anuncios", paquete de bienvenida y Pase de temporada) son procesadas íntegramente por Google Play (Google Play Billing). Durante una compra, la Aplicación recibe de Google el identificador del producto, el identificador de la orden y un token de verificación, que usa para confirmar la compra ante Google y entregar el contenido. Solo el identificador de la orden queda guardado, como se indica en las secciones 4.1 y 4.2. El Titular no recibe ni almacena datos financieros, números de tarjeta ni información de facturación: de ello se encarga exclusivamente Google.</p>
+<h4>4.4 Publicidad (Google AdMob)</h4>
+<p>La Aplicación muestra anuncios de Google AdMob de dos tipos, anuncios con premio (que usted elige ver a cambio de una recompensa dentro del juego) y anuncios a pantalla completa entre niveles. Para mostrar y medir los anuncios y para prevenir fraudes, el SDK de Google Mobile Ads recoge automáticamente y envía a Google datos como: el identificador de publicidad de Android y otros identificadores del dispositivo, la dirección IP (que puede usarse para estimar una ubicación aproximada), información técnica del dispositivo, sus interacciones con los anuncios y datos de diagnóstico y rendimiento.</p>
+<p>La Aplicación pide a AdMob anuncios de contenido apto para todo público (clasificación PG). Si usted se encuentra en el Espacio Económico Europeo, el Reino Unido o Suiza, la Aplicación le mostrará el formulario de consentimiento de Google antes de usar sus datos para anuncios personalizados, y usted podrá aceptar o rechazar. En cualquier país, usted puede restablecer o eliminar su identificador de publicidad desde los ajustes de su dispositivo Android (Ajustes &gt; Google &gt; Anuncios, o Ajustes &gt; Privacidad &gt; Anuncios, según el modelo).</p>
+<p>Puede conocer cómo usa Google la información de las aplicaciones que usan sus servicios en <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">https://policies.google.com/technologies/partner-sites</a>.</p>
+<h4>4.5 Sensores del dispositivo</h4>
+<p>La Aplicación usa el acelerómetro de su celular para que usted pueda inclinarlo y mover el ovillo. Esa lectura se procesa solo en el momento y en su dispositivo: no se guarda ni se envía a nadie. Si lo prefiere, puede jugar con botones desde los Ajustes.</p>
+</section>
+<section class="seccion" id="privacidad-5"><h3><span class="nodo">5</span><span>Finalidad del tratamiento</span></h3>
+<p>Los datos descritos se utilizan exclusivamente para (i) guardar y mostrarle su progreso, sus monedas del juego y sus apariencias; (ii) sincronizar su partida entre dispositivos, sus logros y su puesto en el "Reto del día" si usa Google Play Juegos; (iii) entregar y restaurar sus compras; (iv) mostrar anuncios, entregar las recompensas de los anuncios con premio y respetar los límites de anuncios del juego; y (v) prevenir fraudes.</p>
+<p>El Titular no vende datos de los usuarios ni los usa para crear perfiles propios.</p>
+</section>
+<section class="seccion" id="privacidad-6"><h3><span class="nodo">6</span><span>Permisos del dispositivo</span></h3>
+<p>La Aplicación usa los permisos de Internet y de estado de la red (para anuncios, compras y guardado en la nube), el permiso del identificador de publicidad (para los anuncios) y el permiso de facturación de Google Play (para las compras). La Aplicación no accede a su cámara, micrófono, ubicación GPS, contactos, fotos ni archivos.</p>
+</section>
+<section class="seccion" id="privacidad-7"><h3><span class="nodo">7</span><span>Terceros involucrados</span></h3>
+<p>La Aplicación usa los siguientes servicios de Google LLC, que actúan bajo sus propias políticas de privacidad y términos: Google AdMob (anuncios), Google Play Billing (compras) y Google Play Juegos (partidas guardadas, logros y clasificaciones). Política de privacidad de Google: <a href="https://policies.google.com/privacy" rel="noopener">https://policies.google.com/privacy</a>.</p>
+<p>El Titular no comparte información de los usuarios con otras redes publicitarias ni con terceros distintos de los mencionados.</p>
+</section>
+<section class="seccion" id="privacidad-8"><h3><span class="nodo">8</span><span>Conservación de los datos</span></h3>
+<p>Los datos guardados en su dispositivo se conservan hasta que usted desinstale la Aplicación o borre sus datos desde los ajustes de Android. Los datos guardados en Google Play Juegos se conservan hasta que usted los elimine desde Google Play Juegos. Los datos que recogen los servicios de Google se conservan según las políticas de Google.</p>
+</section>
+<section class="seccion" id="privacidad-9"><h3><span class="nodo">9</span><span>Derechos del Usuario (Derechos ARCO)</span></h3>
+<p>De conformidad con la Ley N.° 29733, Ley de Protección de Datos Personales del Perú, y su Reglamento, el Usuario tiene derecho, en cualquier momento, a:</p>
+<p><strong>Acceso:</strong> conocer qué datos personales suyos son tratados por el Titular.</p>
+<p><strong>Rectificación:</strong> solicitar la corrección de datos inexactos o incompletos.</p>
+<p><strong>Cancelación (Supresión):</strong> solicitar la eliminación de sus datos cuando ya no sean necesarios para la finalidad que motivó su tratamiento.</p>
+<p><strong>Oposición:</strong> oponerse al tratamiento de sus datos por motivos legítimos.</p>
+<p>Dado que el Titular no mantiene un banco de datos personales del Usuario en servidores propios, en la práctica el Usuario conserva el control de su información: puede borrar su progreso local desinstalando la Aplicación o borrando sus datos desde los ajustes de Android, borrar su partida en la nube desde Google Play Juegos, y restablecer o eliminar su identificador de publicidad desde los ajustes de su dispositivo.</p>
+<p>Para cualquier consulta relacionada con sus datos, o para ejercer formalmente cualquiera de los derechos ARCO, el Usuario puede escribir a <a href="mailto:soporte.andsh@gmail.com">soporte.andsh@gmail.com</a> indicando el derecho que desea ejercer; el Titular atenderá la solicitud dentro del plazo establecido por la normativa aplicable.</p>
+</section>
+<section class="seccion" id="privacidad-10"><h3><span class="nodo">10</span><span>Seguridad de los datos</span></h3>
+<p>La información de progreso se guarda en el espacio de almacenamiento privado ("sandbox") de la Aplicación en Android, inaccesible para otras aplicaciones instaladas en el dispositivo.</p>
+<p>Toda comunicación con los servicios de Google (anuncios, compras y Google Play Juegos) viaja cifrada, sin pasar por servidores del Titular.</p>
+<p>Los tokens de verificación de compra se usan solo en memoria mientras dura la transacción y no se guardan.</p>
+</section>
+<section class="seccion" id="privacidad-11"><h3><span class="nodo">11</span><span>Menores de edad</span></h3>
+<p>La Aplicación es un juego de clasificación general, apto para todas las edades, pero no está dirigida específicamente a niños menores de 13 años. El Titular no recoge a sabiendas datos personales de niños. Las compras integradas deben ser realizadas por personas mayores de edad o por menores con la autorización y supervisión de sus padres o tutores, a través de los controles parentales de Google Play. Si usted es padre, madre o tutor y cree que su hijo nos proporcionó información, escríbanos a <a href="mailto:soporte.andsh@gmail.com">soporte.andsh@gmail.com</a>.</p>
+</section>
+<section class="seccion" id="privacidad-12"><h3><span class="nodo">12</span><span>Cambios a esta Política de Privacidad</span></h3>
+<p>Podemos actualizar esta Política periódicamente, por ejemplo al agregar funciones nuevas al juego. La fecha de la última actualización figura al inicio. El uso continuado de la Aplicación tras cualquier modificación implica la aceptación de la nueva Política.</p>
+</section>
+<section class="seccion" id="privacidad-13"><h3><span class="nodo">13</span><span>Contacto</span></h3>
+<p>Para cualquier duda o consulta sobre sus datos, puede contactarnos a través del correo electrónico: <a href="mailto:soporte.andsh@gmail.com">soporte.andsh@gmail.com</a>.</p>
+</section>
+<!-- /privacidad:texto --></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="azotea" id="contacto" aria-labelledby="contacto-titulo">
+      <div class="cielo">
+        <i class="s astro" aria-hidden="true"></i>
+        <i class="s nube nube-1" aria-hidden="true"></i>
+        <i class="s nube nube-2" aria-hidden="true"></i>
+        <div class="ciudad" aria-hidden="true"></div>
+        <div class="ancho azotea-rejilla">
+          <div class="azotea-texto">
+            <h2 id="contacto-titulo">¿Quedó algún nudo?</h2>
+            <p>Si tienes una duda sobre tus datos, tus compras o estas reglas, escríbenos.</p>
+            <div class="botones">
+              <a class="boton naranja" href="mailto:soporte.andsh@gmail.com"><i class="s sobre" aria-hidden="true"></i>soporte.andsh@gmail.com</a>
+              <button class="boton oscuro" id="copiar" type="button" hidden>Copiar correo</button>
+            </div>
+          </div>
+          <div class="pareja" aria-hidden="true">
+            <i class="sasha"></i>
+            <i class="michi" id="michi-azotea"></i>
+          </div>
+        </div>
+      </div>
+      <div class="tejado" aria-hidden="true"></div>
     </section>
   </main>
 
-  <footer class="site-footer section-shell">
-    <a class="brand" href="#inicio"><span class="brand-mark">M</span><span>Michi y el Ovillo <em>/</em> Centro Legal</span></a>
-    <p>Hecho para jugar con calma. <span>© 2026 Andsh Entertainment. Todos los derechos reservados.</span></p>
-    <a class="back-top" href="#inicio" aria-label="Volver arriba">↑</a>
+  <footer class="pie">
+    <div class="ancho">
+      <p>© 2026 Andsh Entertainment. Todos los derechos reservados.</p>
+      <p><a href="https://andshentertainment.github.io/">Andsh Entertainment</a> <a href="#inicio">Volver arriba</a></p>
+    </div>
   </footer>
+
+  <!-- El ovillo rueda por su hilo mientras se lee; al terminar la página cae en la canasta. -->
+  <div class="recorrido" id="recorrido" aria-hidden="true">
+    <i class="recorrido-hilo"></i>
+    <i class="s recorrido-fondo"></i>
+    <i class="recorrido-ovillo"><i class="s"></i></i>
+    <i class="s recorrido-frente"></i>
+  </div>
 </body>
 </html>
